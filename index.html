@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kevellyn Estética | Maquiagem, Sobrancelhas & Extensão de Cílios</title>
+  <meta name="description" content="Realce sua beleza natural com Kevellyn Estética. Profissional certificada em maquiagem social, design de sobrancelhas e extensão de cílios." />
+  <link rel="icon" type="image/jpeg" href="img/logo.jpg" />
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF8F5',
+            sand: '#F3ECE4',
+            silk: '#EFE3D6',
+            gold: {
+              DEFAULT: '#B8926A',
+              dark: '#9A7550',
+              light: '#E6D8C8'
+            },
+            charcoal: '#2A2320',
+            muted: '#6E655F'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #2A2320;
+    }
+    .glass-nav {
+      background: rgba(250, 248, 245, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .service-card {
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .service-card.selected {
+      border-color: #B8926A;
+      background-color: #F7F2EC;
+      box-shadow: 0 10px 25px -5px rgba(184, 146, 106, 0.15);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-gold/20 selection:text-charcoal">
+
+  <!-- Navbar -->
+  <header class="fixed top-0 inset-x-0 z-50 glass-nav border-b border-gold/15">
+    <div class="max-w-6xl mx-auto px-5 h-20 flex items-center justify-between">
+      
+      <!-- Logo Oficial + Assinatura -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-14 h-11 rounded-xl overflow-hidden border border-gold/25 bg-silk shrink-0 shadow-xs">
+          <img 
+            src="img/logo.jpg" 
+            alt="Logo Kevellyn Estética" 
+            class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
+          />
+        </div>
+        <div class="flex flex-col">
+          <span class="font-serif text-xl sm:text-2xl font-semibold tracking-wider text-charcoal leading-none uppercase">
+            Kevellyn
+          </span>
+          <span class="text-[9px] sm:text-[10px] uppercase tracking-[0.32em] text-gold-dark font-semibold mt-1">
+            Estética
+          </span>
+        </div>
+      </a>
+
+      <!-- Menu Desktop -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-muted">
+        <a href="#servicos" class="hover:text-gold-dark transition-colors">Serviços & Valores</a>
+        <a href="#resultados" class="hover:text-gold-dark transition-colors">Resultados</a>
+        <a href="#certificacoes" class="hover:text-gold-dark transition-colors">Certificações</a>
+        <a href="#agendar" class="hover:text-gold-dark transition-colors">Agendamento</a>
+      </nav>
+
+      <!-- Ações Direita -->
+      <div class="flex items-center gap-3">
+        <a href="#agendar" class="hidden sm:inline-flex items-center gap-2 bg-gold hover:bg-gold-dark text-white text-xs md:text-sm font-medium px-5 py-2.5 rounded-full transition-colors shadow-xs">
+          <span>Agendar Horário</span>
+          <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        </a>
+
+        <!-- Botão Menu Mobile -->
+        <button 
+          onclick="toggleMobileMenu()" 
+          aria-label="Abrir menu"
+          class="md:hidden w-10 h-10 rounded-full border border-gold/25 flex items-center justify-center text-charcoal hover:bg-sand transition-colors"
+        >
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Drawer Mobile -->
+    <div id="mobile-menu" class="hidden md:hidden bg-cream border-b border-gold/20 px-5 py-5 space-y-3 text-sm font-medium">
+      <a href="#servicos" onclick="toggleMobileMenu()" class="block py-2 text-charcoal hover:text-gold-dark">Serviços & Valores</a>
+      <a href="#resultados" onclick="toggleMobileMenu()" class="block py-2 text-charcoal hover:text-gold-dark">Resultados Reais</a>
+      <a href="#certificacoes" onclick="toggleMobileMenu()" class="block py-2 text-charcoal hover:text-gold-dark">Certificações</a>
+      <a href="#agendar" onclick="toggleMobileMenu()" class="block py-2.5 text-center rounded-full bg-gold text-white font-semibold mt-2">
+        Agendar Horário
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="pt-32 pb-20 md:pt-40 md:pb-28 px-5">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      
+      <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sand border border-gold/25 text-xs font-medium text-gold-dark tracking-wide">
+          <i data-lucide="award" class="w-3.5 h-3.5"></i>
+          <span>Profissional Certificada • Maquiagem, Cílios & Sobrancelhas</span>
+        </div>
+
+        <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-semibold text-charcoal leading-[1.12]">
+          Realce sua beleza com <span class="italic text-gold-dark font-normal">leveza, técnica</span> e sofisticação.
+        </h1>
+
+        <p class="text-muted text-base md:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed">
+          Atendimento personalizado por <strong>Kevellyn</strong>. Da preparação impecável da pele ao olhar marcante com cílios e sobrancelhas alinhadas para o seu dia a dia ou eventos especiais.
+        </p>
+
+        <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+          <a href="#servicos" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gold hover:bg-gold-dark text-white font-medium px-7 py-3.5 rounded-full transition-all shadow-sm">
+            <span>Ver Serviços e Valores</span>
+            <i data-lucide="chevron-down" class="w-4 h-4"></i>
+          </a>
+          <button 
+            onclick="openDirectWhatsApp()" 
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-sand text-charcoal border border-gold/35 font-medium px-7 py-3.5 rounded-full transition-all"
+          >
+            <i data-lucide="message-circle" class="w-4 h-4 text-gold-dark"></i>
+            <span>Reservar via WhatsApp</span>
+          </button>
+        </div>
+
+        <!-- Destaques rápidos -->
+        <div class="pt-6 grid grid-cols-3 gap-4 border-t border-gold/20 max-w-lg mx-auto lg:mx-0">
+          <div>
+            <p class="font-serif text-2xl font-semibold text-charcoal">Certificada</p>
+            <p class="text-xs text-muted">Técnicas atualizadas</p>
+          </div>
+          <div>
+            <p class="font-serif text-2xl font-semibold text-charcoal">Alta Fixação</p>
+            <p class="text-xs text-muted">Produtos selecionados</p>
+          </div>
+          <div>
+            <p class="font-serif text-2xl font-semibold text-charcoal">Visagismo</p>
+            <p class="text-xs text-muted">Respeitando seus traços</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card Visual com a Identidade Oficial da Marca -->
+      <div class="lg:col-span-5">
+        <div class="relative max-w-md mx-auto">
+          <div class="absolute -inset-3 rounded-[2rem] border border-gold/30 translate-x-2 translate-y-2 pointer-events-none"></div>
+          <div class="relative rounded-[2rem] overflow-hidden bg-silk border border-gold/25 shadow-lg">
+            <div class="aspect-[16/10] w-full overflow-hidden bg-silk">
+              <img 
+                src="img/logo.jpg" 
+                alt="Kevellyn Estética - Maquiagem, Sobrancelhas e Extensão de Cílios" 
+                class="w-full h-full object-cover"
+              />
+            </div>
+
+            <div class="p-6 bg-cream/95 border-t border-gold/15 text-center space-y-2">
+              <p class="font-serif text-xl italic text-charcoal leading-snug">
+                "Cada detalhe pensado para você se sentir ainda mais confiante."
+              </p>
+              <div class="flex items-center justify-center gap-2 pt-1">
+                <span class="h-px w-8 bg-gold/40"></span>
+                <span class="text-[11px] uppercase tracking-[0.25em] text-gold-dark font-semibold">Kevellyn Estética</span>
+                <span class="h-px w-8 bg-gold/40"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Seção de Serviços & Tabela de Valores -->
+  <section id="servicos" class="py-20 px-5 bg-sand/60 border-y border-gold/15">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+        <span class="text-xs uppercase tracking-[0.25em] text-gold-dark font-semibold">Menu de Procedimentos</span>
+        <h2 class="font-serif text-3xl md:text-5xl font-semibold text-charcoal">Serviços & Investimento</h2>
+        <p class="text-sm md:text-base text-muted">
+          Toque nos serviços abaixo para selecionar e montar seu agendamento automaticamente.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5" id="services-grid">
+        
+        <!-- Serviço 1: Maquiagem -->
+        <div 
+          onclick="toggleService(this, 'Maquiagem', 80)" 
+          class="service-card cursor-pointer bg-cream border border-gold/25 rounded-2xl p-6 flex flex-col justify-between relative select-none"
+        >
+          <div>
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <span class="text-[11px] uppercase tracking-wider text-gold-dark font-semibold">Produção Social & Eventos</span>
+                <h3 class="font-serif text-2xl font-semibold text-charcoal mt-0.5">Maquiagem</h3>
+              </div>
+              <div class="text-right">
+                <span class="font-serif text-2xl font-bold text-charcoal">R$ 80</span>
+              </div>
+            </div>
+            <p class="text-sm text-muted mt-3 leading-relaxed">
+              Preparação de pele resistente, acabamento natural ou glam, iluminação estratégica e harmonia de tons para festas, ensaios e ocasiões especiais.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-gold/15 flex items-center justify-between text-xs font-medium">
+            <span class="text-muted flex items-center gap-1.5">
+              <i data-lucide="clock" class="w-3.5 h-3.5 text-gold"></i> Duração média: 1h
+            </span>
+            <span class="status-badge inline-flex items-center gap-1 text-gold-dark">
+              <i data-lucide="plus-circle" class="w-4 h-4"></i> Selecionar
+            </span>
+          </div>
+        </div>
+
+        <!-- Serviço 2: Sobrancelha com Henna -->
+        <div 
+          onclick="toggleService(this, 'Sobrancelha com Henna', 35)" 
+          class="service-card cursor-pointer bg-cream border border-gold/25 rounded-2xl p-6 flex flex-col justify-between relative select-none"
+        >
+          <div>
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <span class="text-[11px] uppercase tracking-wider text-gold-dark font-semibold">Design & Preenchimento</span>
+                <h3 class="font-serif text-2xl font-semibold text-charcoal mt-0.5">Sobrancelha com Henna</h3>
+              </div>
+              <div class="text-right">
+                <span class="font-serif text-2xl font-bold text-charcoal">R$ 35</span>
+              </div>
+            </div>
+            <p class="text-sm text-muted mt-3 leading-relaxed">
+              Mapeamento facial personalizado, alinhamento dos fios e aplicação de henna no tom ideal para corrigir falhas e dar definição ao olhar.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-gold/15 flex items-center justify-between text-xs font-medium">
+            <span class="text-muted flex items-center gap-1.5">
+              <i data-lucide="clock" class="w-3.5 h-3.5 text-gold"></i> Duração média: 40 min
+            </span>
+            <span class="status-badge inline-flex items-center gap-1 text-gold-dark">
+              <i data-lucide="plus-circle" class="w-4 h-4"></i> Selecionar
+            </span>
+          </div>
+        </div>
+
+        <!-- Serviço 3: Sobrancelha Simples -->
+        <div 
+          onclick="toggleService(this, 'Sobrancelha Simples', 20)" 
+          class="service-card cursor-pointer bg-cream border border-gold/25 rounded-2xl p-6 flex flex-col justify-between relative select-none"
+        >
+          <div>
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <span class="text-[11px] uppercase tracking-wider text-gold-dark font-semibold">Limpeza & Alinhamento</span>
+                <h3 class="font-serif text-2xl font-semibold text-charcoal mt-0.5">Sobrancelha Simples</h3>
+              </div>
+              <div class="text-right">
+                <span class="font-serif text-2xl font-bold text-charcoal">R$ 20</span>
+              </div>
+            </div>
+            <p class="text-sm text-muted mt-3 leading-relaxed">
+              Design e limpeza precisa respeitando o desenho natural das suas sobrancelhas para manter o rosto limpo, leve e simétrico.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-gold/15 flex items-center justify-between text-xs font-medium">
+            <span class="text-muted flex items-center gap-1.5">
+              <i data-lucide="clock" class="w-3.5 h-3.5 text-gold"></i> Duração média: 25 min
+            </span>
+            <span class="status-badge inline-flex items-center gap-1 text-gold-dark">
+              <i data-lucide="plus-circle" class="w-4 h-4"></i> Selecionar
+            </span>
+          </div>
+        </div>
+
+        <!-- Serviço 4: Extensão e Manutenção de Cílios -->
+        <div 
+          onclick="toggleService(this, 'Extensão / Manutenção de Cílios', 0)" 
+          class="service-card cursor-pointer bg-cream border border-gold/25 rounded-2xl p-6 flex flex-col justify-between relative select-none"
+        >
+          <div>
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <span class="text-[11px] uppercase tracking-wider text-gold-dark font-semibold">Olhar Marcante</span>
+                <h3 class="font-serif text-2xl font-semibold text-charcoal mt-0.5">Cílios: Aplicação & Manutenção</h3>
+              </div>
+              <div class="text-right">
+                <span class="inline-block text-xs font-semibold uppercase tracking-wider bg-sand text-gold-dark px-2.5 py-1 rounded-md border border-gold/20">
+                  Consultar
+                </span>
+              </div>
+            </div>
+            <p class="text-sm text-muted mt-3 leading-relaxed">
+              Colocação fio a fio / volumes personalizados e manutenção periódica para manter seus cílios sempre cheios, leves e saudáveis.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-gold/15 flex items-center justify-between text-xs font-medium">
+            <span class="text-muted flex items-center gap-1.5">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5 text-gold"></i> Consulte técnicas disponíveis
+            </span>
+            <span class="status-badge inline-flex items-center gap-1 text-gold-dark">
+              <i data-lucide="plus-circle" class="w-4 h-4"></i> Selecionar
+            </span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CARROSSEL DE RESULTADOS REAIS (8 Fotos das Clientes) -->
+  <section id="resultados" class="py-20 px-5 overflow-hidden">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+        <div class="space-y-3 max-w-xl">
+          <span class="text-xs uppercase tracking-[0.25em] text-gold-dark font-semibold">Portfólio Real</span>
+          <h2 class="font-serif text-3xl md:text-5xl font-semibold text-charcoal">Beleza em cada detalhe</h2>
+          <p class="text-sm md:text-base text-muted">
+            Confira produções reais realizadas por Kevellyn. Deslize para o lado ou toque na foto para ampliar.
+          </p>
+        </div>
+
+        <!-- Controles do Carrossel -->
+        <div class="flex items-center gap-3 self-start md:self-end">
+          <button 
+            onclick="moveCarousel(-1)" 
+            aria-label="Foto anterior"
+            class="w-11 h-11 rounded-full border border-gold/30 bg-white hover:bg-gold hover:text-white text-charcoal flex items-center justify-center transition-colors shadow-sm"
+          >
+            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+          </button>
+          <button 
+            onclick="moveCarousel(1)" 
+            aria-label="Próxima foto"
+            class="w-11 h-11 rounded-full border border-gold/30 bg-white hover:bg-gold hover:text-white text-charcoal flex items-center justify-center transition-colors shadow-sm"
+          >
+            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Trilho do Carrossel -->
+      <div 
+        id="carousel-track" 
+        class="flex gap-5 overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar pb-4"
+        onmouseenter="pauseAutoPlay()"
+        onmouseleave="startAutoPlay()"
+        ontouchstart="pauseAutoPlay()"
+        ontouchend="startAutoPlay()"
+      ></div>
+
+      <!-- Indicadores (Dots) -->
+      <div id="carousel-dots" class="flex items-center justify-center gap-2 mt-6"></div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO DE CERTIFICAÇÕES & QUALIFICAÇÃO -->
+  <section id="certificacoes" class="py-20 px-5 bg-sand/50 border-t border-gold/15">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+        <span class="text-xs uppercase tracking-[0.25em] text-gold-dark font-semibold">Qualificação & Segurança</span>
+        <h2 class="font-serif text-3xl md:text-5xl font-semibold text-charcoal">Formação & Certificações</h2>
+        <p class="text-sm md:text-base text-muted">
+          Capacitação técnica profissional para garantir saúde ocular, biossegurança e acabamento impecável em cada atendimento.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        
+        <!-- Lista de Certificações (Coluna Esquerda) -->
+        <div class="lg:col-span-7 space-y-4">
+          
+          <!-- Certificado 1 -->
+          <div class="p-5 sm:p-6 rounded-2xl bg-cream border border-gold/25 flex items-start gap-4 shadow-2xs">
+            <div class="w-11 h-11 rounded-xl bg-silk border border-gold/30 flex items-center justify-center text-gold-dark shrink-0 mt-0.5">
+              <i data-lucide="award" class="w-5 h-5"></i>
+            </div>
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="font-serif text-xl font-semibold text-charcoal">Extensão de Cílios & Manutenção</h3>
+                <span class="text-[10px] uppercase tracking-wider bg-sand text-gold-dark font-semibold px-2 py-0.5 rounded-full border border-gold/20">
+                  Certificado
+                </span>
+              </div>
+              <p class="text-xs text-gold-dark font-medium">Técnicas de Aplicação, Isolamento & Saúde dos Fios</p>
+              <p class="text-sm text-muted leading-relaxed pt-1">
+                Formação especializada em acoplagem segura, mapeamento de olhar (mapping), retenção duradoura e protocolos de manutenção sem danificar os cílios naturais.
+              </p>
+            </div>
+          </div>
+
+          <!-- Certificado 2 -->
+          <div class="p-5 sm:p-6 rounded-2xl bg-cream border border-gold/25 flex items-start gap-4 shadow-2xs">
+            <div class="w-11 h-11 rounded-xl bg-silk border border-gold/30 flex items-center justify-center text-gold-dark shrink-0 mt-0.5">
+              <i data-lucide="badge-check" class="w-5 h-5"></i>
+            </div>
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="font-serif text-xl font-semibold text-charcoal">Maquiagem Profissional & Visagismo</h3>
+                <span class="text-[10px] uppercase tracking-wider bg-sand text-gold-dark font-semibold px-2 py-0.5 rounded-full border border-gold/20">
+                  Certificado
+                </span>
+              </div>
+              <p class="text-xs text-gold-dark font-medium">Colorimetria, Preparação de Pele & Durabilidade</p>
+              <p class="text-sm text-muted leading-relaxed pt-1">
+                Domínio de técnicas de blindagem, pele resistente, esfumados clássicos e modernos adaptados para cada formato de rosto e tipo de pele.
+              </p>
+            </div>
+          </div>
+
+          <!-- Certificado 3 -->
+          <div class="p-5 sm:p-6 rounded-2xl bg-cream border border-gold/25 flex items-start gap-4 shadow-2xs">
+            <div class="w-11 h-11 rounded-xl bg-silk border border-gold/30 flex items-center justify-center text-gold-dark shrink-0 mt-0.5">
+              <i data-lucide="shield-check" class="w-5 h-5"></i>
+            </div>
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="font-serif text-xl font-semibold text-charcoal">Design de Sobrancelhas & Aplicação de Henna</h3>
+                <span class="text-[10px] uppercase tracking-wider bg-sand text-gold-dark font-semibold px-2 py-0.5 rounded-full border border-gold/20">
+                  Certificado
+                </span>
+              </div>
+              <p class="text-xs text-gold-dark font-medium">Simetria Facial & Biossegurança</p>
+              <p class="text-sm text-muted leading-relaxed pt-1">
+                Marcação geométrica personalizada, alinhamento estratégico e preparo de henna com efeito degradê natural e higiênico.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Moldura para Exibir o Certificado Físico/Digital (Coluna Direita) -->
+        <div class="lg:col-span-5">
+          <div 
+            onclick="openLightbox({ src: document.getElementById('cert-preview').src, tag: 'Qualificação Profissional', title: 'Certificado Oficial — Kevellyn Estética' })"
+            class="cursor-pointer group bg-cream rounded-3xl p-5 border border-gold/30 shadow-md space-y-4"
+          >
+            <div class="relative rounded-2xl overflow-hidden aspect-[4/3] bg-silk border border-gold/20 flex items-center justify-center">
+              <!-- Salve a foto do certificado como "img/certificado.jpg" para exibir automaticamente -->
+              <img 
+                id="cert-preview"
+                src="img/certificado.jpg" 
+                alt="Certificado Profissional Kevellyn Estética"
+                onerror="this.style.display='none'; document.getElementById('cert-placeholder').style.display='flex';"
+                class="w-full h-full object-cover group-hover:scale-103 transition-transform duration-300"
+              />
+              
+              <!-- Visual elegante caso a imagem img/certificado.jpg ainda não tenha sido adicionada -->
+              <div id="cert-placeholder" class="hidden flex-col items-center justify-center text-center p-6 space-y-3 w-full h-full bg-gradient-to-br from-cream via-silk to-sand">
+                <div class="w-14 h-14 rounded-full bg-white/90 border border-gold/35 flex items-center justify-center text-gold-dark shadow-xs">
+                  <i data-lucide="award" class="w-7 h-7"></i>
+                </div>
+                <div>
+                  <p class="text-[10px] uppercase tracking-[0.28em] text-gold-dark font-semibold">Profissional Habilitada</p>
+                  <h4 class="font-serif text-2xl font-semibold text-charcoal mt-1">Kevellyn Estética</h4>
+                  <p class="text-xs text-muted mt-1 max-w-xs mx-auto">
+                    Atendimento pautado em normas de higienização, materiais descartáveis e atualização constante.
+                  </p>
+                </div>
+                <div class="pt-2 flex items-center gap-2 text-[11px] text-gold-dark font-medium">
+                  <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                  <span>Qualidade & Segurança Comprovadas</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between px-1">
+              <div>
+                <p class="text-xs font-semibold text-charcoal">Selo de Qualidade Técnica</p>
+                <p class="text-[11px] text-muted">Biossegurança e produtos homologados pela ANVISA</p>
+              </div>
+              <span class="w-9 h-9 rounded-full bg-sand text-gold-dark flex items-center justify-center group-hover:bg-gold group-hover:text-white transition-colors">
+                <i data-lucide="zoom-in" class="w-4 h-4"></i>
+              </span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção de Agendamento Direto -->
+  <section id="agendar" class="py-20 px-5 bg-charcoal text-cream">
+    <div class="max-w-3xl mx-auto">
+      <div class="text-center space-y-3 mb-10">
+        <span class="text-xs uppercase tracking-[0.25em] text-gold-light font-medium">Agendamento Rápido</span>
+        <h2 class="font-serif text-3xl md:text-5xl font-semibold">Reserve seu horário com Kevellyn</h2>
+        <p class="text-sm text-cream/70 max-w-lg mx-auto">
+          Preencha seus dados abaixo e envie seu pedido diretamente pelo WhatsApp para confirmar disponibilidade.
+        </p>
+      </div>
+
+      <form onsubmit="sendToWhatsApp(event)" class="bg-cream text-charcoal rounded-3xl p-6 sm:p-10 shadow-xl space-y-6">
+        
+        <!-- Resumo dos serviços selecionados -->
+        <div class="bg-sand/80 rounded-2xl p-4 border border-gold/25">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-muted">Serviços Selecionados</span>
+            <a href="#servicos" class="text-xs text-gold-dark underline hover:text-charcoal">Alterar seleção</a>
+          </div>
+          <div id="selected-list" class="text-sm text-charcoal font-medium">
+            Nenhum serviço selecionado ainda (clique nos cards acima ou descreva abaixo).
+          </div>
+          <div id="total-row" class="hidden mt-3 pt-2.5 border-t border-gold/20 flex items-center justify-between">
+            <span class="text-xs text-muted">Estimativa inicial:</span>
+            <span id="total-price" class="font-serif text-xl font-bold text-charcoal">R$ 0</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label for="clientName" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-2">Seu Nome *</label>
+            <input 
+              type="text" 
+              id="clientName" 
+              required 
+              placeholder="Ex: Maria Clara"
+              class="w-full px-4 py-3 rounded-xl bg-white border border-gold/30 text-sm focus:outline-none focus:border-gold"
+            />
+          </div>
+
+          <div>
+            <label for="preferredDate" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-2">Dia / Turno de Preferência</label>
+            <input 
+              type="text" 
+              id="preferredDate" 
+              placeholder="Ex: Sábado à tarde"
+              class="w-full px-4 py-3 rounded-xl bg-white border border-gold/30 text-sm focus:outline-none focus:border-gold"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="notes" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-2">Observações (opcional)</label>
+          <textarea 
+            id="notes" 
+            rows="2" 
+            placeholder="Ex: Gostaria de saber valores para manutenção de cílios volume brasileiro..."
+            class="w-full px-4 py-3 rounded-xl bg-white border border-gold/30 text-sm focus:outline-none focus:border-gold"
+          ></textarea>
+        </div>
+
+        <button 
+          type="submit" 
+          class="w-full bg-gold hover:bg-gold-dark text-white font-semibold py-4 rounded-xl transition-all flex items-center justify-center gap-2.5 shadow-md text-sm sm:text-base"
+        >
+          <i data-lucide="message-circle" class="w-5 h-5"></i>
+          <span>Enviar Pedido de Agendamento no WhatsApp</span>
+        </button>
+
+      </form>
+    </div>
+  </section>
+
+  <!-- Modal Lightbox para Ampliar Fotos das Clientes e Certificado -->
+  <div 
+    id="lightbox" 
+    onclick="closeLightbox()"
+    class="fixed inset-0 z-50 bg-charcoal/90 backdrop-blur-sm hidden items-center justify-center p-4"
+  >
+    <button 
+      onclick="closeLightbox()" 
+      aria-label="Fechar visualização"
+      class="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
+    >
+      <i data-lucide="x" class="w-6 h-6"></i>
+    </button>
+    <div onclick="event.stopPropagation()" class="max-w-lg w-full bg-cream rounded-3xl overflow-hidden shadow-2xl">
+      <img id="lightbox-img" src="" alt="Visualização Kevellyn Estética" class="w-full max-h-[72vh] object-contain bg-silk" />
+      <div class="p-5 flex items-center justify-between">
+        <div>
+          <p id="lightbox-tag" class="text-[11px] uppercase tracking-wider text-gold-dark font-semibold"></p>
+          <h4 id="lightbox-title" class="font-serif text-xl font-semibold text-charcoal"></h4>
+        </div>
+        <a 
+          href="#agendar" 
+          onclick="closeLightbox()"
+          class="bg-charcoal hover:bg-gold-dark text-cream text-xs font-medium px-4 py-2.5 rounded-full transition-colors"
+        >
+          Agendar Horário
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Botão Flutuante WhatsApp -->
+  <button 
+    onclick="openDirectWhatsApp()" 
+    aria-label="Falar com Kevellyn no WhatsApp"
+    class="fixed bottom-5 right-5 z-40 bg-charcoal hover:bg-gold-dark text-cream border border-gold/40 px-4 py-3 rounded-full shadow-lg flex items-center gap-2 text-xs font-medium transition-all"
+  >
+    <i data-lucide="message-circle" class="w-4 h-4 text-gold-light"></i>
+    <span class="hidden sm:inline">Dúvidas no WhatsApp</span>
+  </button>
+
+  <!-- Footer com Logo -->
+  <footer class="bg-charcoal border-t border-white/10 text-cream/70 py-12 px-5 text-xs">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3.5">
+        <img 
+          src="img/logo.jpg" 
+          alt="Kevellyn Estética" 
+          class="w-16 h-11 object-cover rounded-lg border border-gold/30"
+        />
+        <div>
+          <p class="font-serif text-lg text-cream font-medium leading-none">Kevellyn Estética</p>
+          <p class="text-[11px] text-cream/55 mt-1">Maquiagem • Sobrancelhas • Extensão de Cílios</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-6">
+        <a href="https://instagram.com" target="_blank" class="hover:text-gold-light transition-colors flex items-center gap-1.5">
+          <i data-lucide="instagram" class="w-4 h-4"></i> Instagram
+        </a>
+        <a href="#agendar" class="hover:text-gold-light transition-colors">Agendar Horário</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script de Interatividade, Carrossel & WhatsApp -->
+  <script>
+    // Número configurado: +55 62 9411-5462
+    const WHATSAPP_NUMBER = "556294115462";
+
+    // Menu Mobile
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    // Lista das 8 fotos das clientes
+    const portfolioPhotos = [
+      { src: "img/cliente-1.jpeg", tag: "Produção Completa", title: "Maquiagem & Olhar Marcante" },
+      { src: "img/cliente-2.jpeg", tag: "Extensão de Cílios", title: "Volume & Leveza Natural" },
+      { src: "img/cliente-3.jpeg", tag: "Maquiagem Social", title: "Pele Iluminada & Acabamento" },
+      { src: "img/cliente-4.jpeg", tag: "Design & Olhar", title: "Sobrancelhas & Cílios" },
+      { src: "img/cliente-5.jpeg", tag: "Eventos & Festas", title: "Make Glam Sofisticada" },
+      { src: "img/cliente-6.jpeg", tag: "Manutenção de Cílios", title: "Fios Alinhados e Saudáveis" },
+      { src: "img/cliente-7.jpeg", tag: "Design com Henna", title: "Definição & Simetria" },
+      { src: "img/cliente-8.jpeg", tag: "Beleza Real", title: "Produção Personalizada" }
+    ];
+
+    const track = document.getElementById('carousel-track');
+    const dotsContainer = document.getElementById('carousel-dots');
+    let currentSlide = 0;
+    let autoPlayInterval;
+
+    function initCarousel() {
+      portfolioPhotos.forEach((photo, index) => {
+        const card = document.createElement('div');
+        card.className = "snap-start shrink-0 w-[82%] sm:w-[46%] lg:w-[31%] group cursor-pointer";
+        card.onclick = () => openLightbox(photo);
+
+        card.innerHTML = `
+          <div class="relative rounded-3xl overflow-hidden aspect-[4/5] bg-sand border border-gold/20 shadow-sm">
+            <img 
+              src="${photo.src}" 
+              alt="${photo.title} - Cliente Kevellyn Estética" 
+              loading="lazy"
+              onerror="this.src='https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=700&q=80'"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-charcoal/15 to-transparent opacity-90"></div>
+            <div class="absolute top-4 right-4 w-9 h-9 rounded-full bg-cream/90 text-charcoal flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+              <i data-lucide="maximize-2" class="w-4 h-4"></i>
+            </div>
+            <div class="absolute inset-x-0 bottom-0 p-5 text-cream">
+              <span class="text-[10px] uppercase tracking-[0.2em] text-gold-light font-semibold">${photo.tag}</span>
+              <h3 class="font-serif text-xl font-medium mt-0.5">${photo.title}</h3>
+            </div>
+          </div>
+        `;
+        track.appendChild(card);
+
+        const dot = document.createElement('button');
+        dot.ariaLabel = `Ir para foto ${index + 1}`;
+        dot.className = `h-2 rounded-full transition-all ${index === 0 ? 'w-7 bg-gold' : 'w-2 bg-gold/30'}`;
+        dot.onclick = () => goToSlide(index);
+        dotsContainer.appendChild(dot);
+      });
+
+      track.addEventListener('scroll', updateDotsOnScroll);
+      lucide.createIcons();
+      startAutoPlay();
+    }
+
+    function goToSlide(index) {
+      const cards = track.children;
+      if (!cards.length) return;
+      currentSlide = (index + cards.length) % cards.length;
+      const targetCard = cards[currentSlide];
+      track.scrollTo({
+        left: targetCard.offsetLeft - track.offsetLeft,
+        behavior: 'smooth'
+      });
+      updateDots(currentSlide);
+    }
+
+    function moveCarousel(direction) {
+      goToSlide(currentSlide + direction);
+    }
+
+    function updateDots(activeIndex) {
+      const dots = dotsContainer.children;
+      Array.from(dots).forEach((dot, idx) => {
+        dot.className = `h-2 rounded-full transition-all ${idx === activeIndex ? 'w-7 bg-gold' : 'w-2 bg-gold/30'}`;
+      });
+    }
+
+    function updateDotsOnScroll() {
+      const cards = track.children;
+      if (!cards.length) return;
+      const cardWidth = cards[0].offsetWidth + 20;
+      const index = Math.round(track.scrollLeft / cardWidth);
+      if (index !== currentSlide && index < cards.length) {
+        currentSlide = index;
+        updateDots(currentSlide);
+      }
+    }
+
+    function startAutoPlay() {
+      clearInterval(autoPlayInterval);
+      autoPlayInterval = setInterval(() => {
+        moveCarousel(1);
+      }, 4000);
+    }
+
+    function pauseAutoPlay() {
+      clearInterval(autoPlayInterval);
+    }
+
+    // Lightbox
+    function openLightbox(photo) {
+      if (!photo.src || photo.src.endsWith('undefined')) return;
+      pauseAutoPlay();
+      const lightbox = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = photo.src;
+      document.getElementById('lightbox-tag').textContent = photo.tag;
+      document.getElementById('lightbox-title').textContent = photo.title;
+      lightbox.classList.remove('hidden');
+      lightbox.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const lightbox = document.getElementById('lightbox');
+      lightbox.classList.add('hidden');
+      lightbox.classList.remove('flex');
+      startAutoPlay();
+    }
+
+    // Seleção de Serviços & WhatsApp
+    const selectedServices = new Map();
+
+    function toggleService(cardElement, name, price) {
+      const badge = cardElement.querySelector('.status-badge');
+
+      if (selectedServices.has(name)) {
+        selectedServices.delete(name);
+        cardElement.classList.remove('selected');
+        badge.innerHTML = '<i data-lucide="plus-circle" class="w-4 h-4"></i> Selecionar';
+      } else {
+        selectedServices.set(name, price);
+        cardElement.classList.add('selected');
+        badge.innerHTML = '<i data-lucide="check-circle-2" class="w-4 h-4"></i> Selecionado';
+      }
+
+      lucide.createIcons();
+      updateSummary();
+    }
+
+    function updateSummary() {
+      const listEl = document.getElementById('selected-list');
+      const totalRow = document.getElementById('total-row');
+      const totalPriceEl = document.getElementById('total-price');
+
+      if (selectedServices.size === 0) {
+        listEl.innerHTML = 'Nenhum serviço selecionado ainda (clique nos cards acima ou descreva abaixo).';
+        totalRow.classList.add('hidden');
+        return;
+      }
+
+      let itemsHtml = '<ul class="space-y-1">';
+      let total = 0;
+      let hasConsult = false;
+
+      selectedServices.forEach((price, name) => {
+        if (price > 0) {
+          total += price;
+          itemsHtml += `<li class="flex justify-between"><span>• ${name}</span><span>R$ ${price}</span></li>`;
+        } else {
+          hasConsult = true;
+          itemsHtml += `<li class="flex justify-between"><span>• ${name}</span><span class="text-gold-dark text-xs uppercase font-semibold">A consultar</span></li>`;
+        }
+      });
+      itemsHtml += '</ul>';
+
+      listEl.innerHTML = itemsHtml;
+      totalRow.classList.remove('hidden');
+      totalPriceEl.textContent = hasConsult && total > 0 
+        ? `R$ ${total} + cílios` 
+        : (total > 0 ? `R$ ${total}` : 'Sob consulta');
+    }
+
+    function openDirectWhatsApp() {
+      const text = encodeURIComponent("Olá, Kevellyn! Vi o site da Kevellyn Estética e gostaria de tirar uma dúvida sobre horários e valores. ✨");
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, '_blank');
+    }
+
+    function sendToWhatsApp(event) {
+      event.preventDefault();
+
+      const clientName = document.getElementById('clientName').value.trim();
+      const preferredDate = document.getElementById('preferredDate').value.trim();
+      const notes = document.getElementById('notes').value.trim();
+
+      let message = `Olá, Kevellyn! Tudo bem? ✨\nGostaria de verificar horário para atendimento:\n\n`;
+      message += `*Nome:* ${clientName}\n`;
+
+      if (selectedServices.size > 0) {
+        message += `*Serviços de interesse:*\n`;
+        let total = 0;
+        selectedServices.forEach((price, name) => {
+          if (price > 0) {
+            total += price;
+            message += `- ${name} (R$ ${price})\n`;
+          } else {
+            message += `- ${name} (consultar valor)\n`;
+          }
+        });
+        if (total > 0) {
+          message += `*Valor estimado:* R$ ${total}\n`;
+        }
+      }
+
+      if (preferredDate) {
+        message += `*Preferência de data/horário:* ${preferredDate}\n`;
+      }
+
+      if (notes) {
+        message += `*Observações:* ${notes}\n`;
+      }
+
+      const encodedMessage = encodeURIComponent(message);
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
+      window.open(url, '_blank');
+    }
+
+    initCarousel();
+  </script>
+</body>
+</html>
